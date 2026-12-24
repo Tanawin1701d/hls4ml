@@ -3,8 +3,8 @@
 
 
 
-// Answers register reads from the Zynq PS. The register map is in dfx_mng.v.
-module DFX_Mng_Zynq_Read #(
+// Answers register reads from the processor (PS). The register map is in dfx_mng.v.
+module DFX_Mng_Ps_Read #(
     parameter NUM_REGION          = 2,
     parameter [8*32-1:0] RM_COUNT = {8'd2, 8'd2},
 
