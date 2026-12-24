@@ -45,11 +45,11 @@ module DFX_Mng_Ps_Write #(
 
     //// bank0 interconnect
     output wire [BANK0_CONTROL_WIDTH -1: 0] b0_control_cmd_send_val        , output reg b0_control_cmd_send_req,       // actually it is wire but we want to put it into always block
-    // 0x01 MAIN_STATE:  read only, no port
+    // 0x01 MAIN_STATE :  read only, no port
     // 0x02 RECON_STATE: read only, no port
-    // 0x03 EXEC_STATE:  read only, no port
+    // 0x03 EXEC_STATE :  read only, no port
     output wire [BANK1_INDEX_WIDTH   -1: 0] b0_last_session_send_val       , output reg b0_last_session_send_req,      // actually it is wire but we want to put it into always block
-    // 0x05 CUR_QUERY: read only, no port
+    // 0x05 CUR_QUERY  : read only, no port
     output wire [BANK0_QUERY_BIT_LEN -1: 0] b0_amt_query_send_val          , output reg b0_amt_query_send_req,         // actually it is wire but we want to put it into always block
     output wire [BANK0_QUERY_BIT_LEN -1: 0] b0_amt_query_per_iter_send_val , output reg b0_amt_query_per_iter_send_req,// actually it is wire but we want to put it into always block
     output wire [GLOB_ADDR_WIDTH     -1: 0] b0_dma_ip_addr_send_val        , output reg b0_dma_ip_addr_send_req,       // actually it is wire but we want to put it into always block
@@ -174,11 +174,11 @@ assign b1_next_session_send_val       =  S_AXI_WDATA[BANK1_INDEX_WIDTH          
 always @(*) begin
 
     b0_control_cmd_send_req        = 0;
-    // 0x01 MAIN_STATE: read only, no request
+    // 0x01 MAIN_STATE : read only, no request
     // 0x02 RECON_STATE: read only, no request
-    // 0x03 EXEC_STATE: read only, no request
+    // 0x03 EXEC_STATE : read only, no request
     b0_last_session_send_req       = 0;
-    // 0x05 CUR_QUERY: read only, no request
+    // 0x05 CUR_QUERY  : read only, no request
     b0_amt_query_send_req          = 0;
     b0_amt_query_per_iter_send_req = 0;
     b0_dma_ip_addr_send_req        = 0;
@@ -208,11 +208,11 @@ always @(*) begin
                 case (write_row)
 
                     8'h00: begin b0_control_cmd_send_req        = 1; end
-                    // 8'h01 MAIN_STATE: read only, no write
+                    // 8'h01 MAIN_STATE : read only, no write
                     // 8'h02 RECON_STATE: read only, no write
-                    // 8'h03 EXEC_STATE: read only, no write
+                    // 8'h03 EXEC_STATE : read only, no write
                     8'h04: begin b0_last_session_send_req       = 1; end
-                    // 8'h05 CUR_QUERY: read only, no write
+                    // 8'h05 CUR_QUERY  : read only, no write
                     8'h06: begin b0_amt_query_send_req          = 1; end
                     8'h07: begin b0_amt_query_per_iter_send_req = 1; end
                     8'h08: begin b0_dma_ip_addr_send_req        = 1; end

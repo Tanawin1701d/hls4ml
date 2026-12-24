@@ -35,7 +35,7 @@ module DFX_Mng_Core #(
     //////////////////////////////////
     //////// BANK 0 READ /////////////
     //////////////////////////////////
-    // 0x00 CTRL: write only, no port
+    // 0x00 CTRL       : write only, no port
     output wire [BANK0_STATE_BIT_LEN -1: 0] b0_main_state_read_val,
     output wire [BANK0_STATE_BIT_LEN -1: 0] b0_recon_state_read_val,
     output wire [BANK0_STATE_BIT_LEN -1: 0] b0_exec_state_read_val,
@@ -53,11 +53,11 @@ module DFX_Mng_Core #(
     //////// BANK 0 WRITE ////////////
     //////////////////////////////////
     input wire [BANK0_CONTROL_WIDTH -1: 0] b0_control_cmd_write_val        , input wire b0_control_cmd_write_req,
-    // 0x01 MAIN_STATE: read only, no port
+    // 0x01 MAIN_STATE : read only, no port
     // 0x02 RECON_STATE: read only, no port
-    // 0x03 EXEC_STATE: read only, no port
+    // 0x03 EXEC_STATE : read only, no port
     input wire [BANK1_INDEX_WIDTH   -1: 0] b0_last_session_write_val       , input wire b0_last_session_write_req,
-    // 0x05 CUR_QUERY: read only, no port
+    // 0x05 CUR_QUERY  : read only, no port
     input wire [BANK0_QUERY_BIT_LEN -1: 0] b0_amt_query_write_val          , input wire b0_amt_query_write_req         ,
     input wire [BANK0_QUERY_BIT_LEN -1: 0] b0_amt_query_per_iter_write_val , input wire b0_amt_query_per_iter_write_req,
     input wire [GLOB_ADDR_WIDTH     -1: 0] b0_dma_ip_addr_write_val        , input wire b0_dma_ip_addr_write_req       ,
@@ -434,7 +434,7 @@ wire ps_b0_writable = b0_main_state == STATE_MAIN_SHUTDOWN;
 
 always@(posedge clk)begin
 
-// 0x00 CTRL: a command to the main state machine, not stored
+// 0x00 CTRL     : a command to the main state machine, not stored
 // 0x01 MAIN_STATE, 0x02 RECON_STATE, 0x03 EXEC_STATE: written by the state machines, not here
 if (ps_b0_writable && b0_last_session_write_req       )begin b0_last_session       <= b0_last_session_write_val;      end
 // 0x05 CUR_QUERY: written by the main state machine, not here
