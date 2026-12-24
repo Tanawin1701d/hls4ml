@@ -4,6 +4,10 @@ module DFX_Mng_Core #(
     // ADDRESS & DATA
     parameter GLOB_ADDR_WIDTH     = 32, // Address width for AXI interface
     parameter GLOB_DATA_WIDTH     = 32, // Data width for AXI interface
+    // REGISTER ADDRESS FIELDS: offset = bank | row | column | 2'b00
+    parameter ADDR_BANK_LSB       = 14, parameter ADDR_BANK_WIDTH = 2, // bank 0 run state, bank 1 slot table
+    parameter ADDR_ROW_LSB        =  6, parameter ADDR_ROW_WIDTH  = 8, // bank 0 register, bank 1 slot
+    parameter ADDR_COL_LSB        =  2, parameter ADDR_COL_WIDTH  = 4, // bank 1 field
     parameter NUM_REGION          = 2 ,
     // RM count of each region, 8 bits per region, region 0 in the low byte; see region_of_rm below
     parameter [8*32-1:0] RM_COUNT = {8'd2, 8'd2},
@@ -337,8 +341,8 @@ wire run_done = (b0_cur_query + b0_amt_query_per_iter) >= b0_amt_query; // true 
 //   address bit   15 14 | 13 .......... 6 | 5 ...... 2 | 1 0
 //   field         bank  | row = slot      | column     | 00
 //                         low BANK1_INDEX_WIDTH bits used
-wire [BANK1_INDEX_WIDTH-1 :0] b1_read_indexer_val  = b1_read_address_val [6+:BANK1_INDEX_WIDTH];
-wire [BANK1_INDEX_WIDTH-1 :0] b1_write_indexer_val = b1_write_address_val[6+:BANK1_INDEX_WIDTH];
+wire [BANK1_INDEX_WIDTH-1 :0] b1_read_indexer_val  = b1_read_address_val [ADDR_ROW_LSB +: BANK1_INDEX_WIDTH];
+wire [BANK1_INDEX_WIDTH-1 :0] b1_write_indexer_val = b1_write_address_val[ADDR_ROW_LSB +: BANK1_INDEX_WIDTH];
 
 /////////////////////////////////////////////
 ///////////// reconfiguration ///////////////
