@@ -1,5 +1,3 @@
-// SPDX-License-Identifier: Apache-2.0
-// Based on the DFX4ML project by Tanawin, relicensed under Apache-2.0 for hls4ml.
 // DFX Manager. The processor programs it through S_AXI; it drives the DMA and the kernels through M_AXI.
 //
 // Register address (byte offset in the DFX Manager range):

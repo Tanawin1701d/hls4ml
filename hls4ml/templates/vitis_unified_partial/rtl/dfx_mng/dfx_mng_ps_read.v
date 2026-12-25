@@ -1,8 +1,3 @@
-// SPDX-License-Identifier: Apache-2.0
-// Based on the DFX4ML project by Tanawin, relicensed under Apache-2.0 for hls4ml.
-
-
-
 // Answers register reads from the processor (PS). The register map is in dfx_mng.v.
 module DFX_Mng_Ps_Read #(
     parameter NUM_REGION          = 2,

@@ -1,5 +1,3 @@
-// SPDX-License-Identifier: Apache-2.0
-// Based on the DFX4ML project by Tanawin, relicensed under Apache-2.0 for hls4ml.
 // Per-region DFX Decoupler Control Mux (instance for region REGION_IDX).
 // Selects the decoupler source for one RM region.
 // ctrl=1: DFX controller drives decoupler (used during partial reconfiguration)

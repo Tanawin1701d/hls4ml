@@ -1,5 +1,3 @@
-// SPDX-License-Identifier: Apache-2.0
-// Based on the DFX4ML project by Tanawin, relicensed under Apache-2.0 for hls4ml.
 module Stream_Slave_Dummy #
 (
     parameter integer DATA_WIDTH        = 32,

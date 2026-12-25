@@ -1,5 +1,3 @@
-// SPDX-License-Identifier: Apache-2.0
-// Based on the DFX4ML project by Tanawin, relicensed under Apache-2.0 for hls4ml.
 // Read channel of M_AXI: the DFX Manager never reads, so the channel is tied off.
 module DFX_Mng_Dma_Kernel_Read #(
     parameter GLOB_ADDR_WIDTH = 32,

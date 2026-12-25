@@ -1,5 +1,3 @@
-// SPDX-License-Identifier: Apache-2.0
-// Based on the DFX4ML project by Tanawin, relicensed under Apache-2.0 for hls4ml.
 module AXI_Lite_Shut #(
     parameter ADDR_WIDTH = 32,
     parameter DATA_WIDTH = 32

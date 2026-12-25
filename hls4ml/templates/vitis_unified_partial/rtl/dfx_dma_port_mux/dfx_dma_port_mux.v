@@ -1,4 +1,3 @@
-// SPDX-License-Identifier: Apache-2.0
 // Connects the AXI DMA to the regions that use it: MM2S goes to the load port of the executing region,
 // and the store port of the executing region goes to S2MM.
 module Dfx_Dma_Port_Mux #

@@ -1,5 +1,3 @@
-// SPDX-License-Identifier: Apache-2.0
-// Based on the DFX4ML project by Tanawin, relicensed under Apache-2.0 for hls4ml.
 // Writes the AXI DMA registers and the kernel control (batch_size, ap_start) of the executing region.
 module DFX_Mng_Dma_Kernel_Write #(
      // ADDRESS & DATA
